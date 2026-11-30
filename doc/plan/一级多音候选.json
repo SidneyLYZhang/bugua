@@ -1,0 +1,490 @@
+{
+ "meta": {
+  "version": "0.1.0",
+  "generated": "2026-11-30",
+  "description": "一级多音/通假候选：A 31 + B 17",
+  "source": "doc/plan/01_语料与字表.md"
+ },
+ "entries": [
+  {
+   "char": "乾",
+   "level": "A",
+   "pinyin": "qián",
+   "context": "乾道变化",
+   "file": "01_乾.md",
+   "freq": 55,
+   "reason": "首卦例外；语料只 qián，gān 为干燥义",
+   "status": "planned"
+  },
+  {
+   "char": "屯",
+   "level": "A",
+   "pinyin": "zhūn",
+   "context": "屯，刚柔始交而难生",
+   "file": "03_屯.md",
+   "freq": 11,
+   "reason": "卦名取“难”；tún 为聚集",
+   "status": "planned"
+  },
+  {
+   "char": "否",
+   "level": "A",
+   "pinyin": "pǐ",
+   "context": "否之匪人",
+   "file": "12_否.md",
+   "freq": 15,
+   "reason": "卦名/否塞；fǒu 为否定",
+   "status": "planned"
+  },
+  {
+   "char": "解",
+   "level": "A",
+   "pinyin": "xiè",
+   "context": "解，险以动",
+   "file": "40_解.md",
+   "freq": 15,
+   "reason": "卦名；jiě 为解开",
+   "status": "planned"
+  },
+  {
+   "char": "说",
+   "level": "A",
+   "pinyin": "yuè / tuō",
+   "context": "说而应乎乾",
+   "file": "10_履.md",
+   "freq": 37,
+   "reason": "通悦 / 通脱",
+   "status": "planned"
+  },
+  {
+   "char": "见",
+   "level": "A",
+   "pinyin": "xiàn",
+   "context": "见龙在田",
+   "file": "01_乾.md",
+   "freq": 73,
+   "reason": "通现",
+   "status": "planned"
+  },
+  {
+   "char": "知",
+   "level": "A",
+   "pinyin": "zhì",
+   "context": "知者见之谓之知",
+   "file": "The_Great_Treatise.md",
+   "freq": 57,
+   "reason": "通智",
+   "status": "planned"
+  },
+  {
+   "char": "识",
+   "level": "A",
+   "pinyin": "zhì",
+   "context": "多识前言往行",
+   "file": "26_大畜.md",
+   "freq": 2,
+   "reason": "记识；shí 为认识",
+   "status": "planned"
+  },
+  {
+   "char": "畜",
+   "level": "A",
+   "pinyin": "xù",
+   "context": "容民畜众",
+   "file": "07_师.md",
+   "freq": 24,
+   "reason": "畜养；chù 为牲畜",
+   "status": "planned"
+  },
+  {
+   "char": "为",
+   "level": "A",
+   "pinyin": "wèi",
+   "context": "为其嫌于无阳",
+   "file": "02_坤.md",
+   "freq": 177,
+   "reason": "因为；wéi 为做/是",
+   "status": "planned"
+  },
+  {
+   "char": "夫",
+   "level": "A",
+   "pinyin": "fú",
+   "context": "夫大人者",
+   "file": "01_乾.md",
+   "freq": 37,
+   "reason": "发语词；fū 为丈夫",
+   "status": "planned"
+  },
+  {
+   "char": "长",
+   "level": "A",
+   "pinyin": "zhǎng",
+   "context": "长子帅师",
+   "file": "07_师.md",
+   "freq": 20,
+   "reason": "长幼；cháng 为长短",
+   "status": "planned"
+  },
+  {
+   "char": "好",
+   "level": "A",
+   "pinyin": "hào",
+   "context": "恶盈而好谦",
+   "file": "15_谦.md",
+   "freq": 4,
+   "reason": "爱好；hǎo 为美好",
+   "status": "planned"
+  },
+  {
+   "char": "恶",
+   "level": "A",
+   "pinyin": "wù",
+   "context": "恶盈而好谦",
+   "file": "15_谦.md",
+   "freq": 9,
+   "reason": "厌恶；è 为邪恶",
+   "status": "planned"
+  },
+  {
+   "char": "假",
+   "level": "A",
+   "pinyin": "gé",
+   "context": "王假有庙",
+   "file": "45_萃.md",
+   "freq": 7,
+   "reason": "至/格；jiǎ 为假借",
+   "status": "planned"
+  },
+  {
+   "char": "冯",
+   "level": "A",
+   "pinyin": "píng",
+   "context": "用冯河",
+   "file": "11_泰.md",
+   "freq": 1,
+   "reason": "通凭；féng 为姓",
+   "status": "planned"
+  },
+  {
+   "char": "包",
+   "level": "A",
+   "pinyin": "páo",
+   "context": "包牺氏",
+   "file": "The_Great_Treatise.md",
+   "freq": 10,
+   "reason": "通庖；bāo 为包裹",
+   "status": "planned"
+  },
+  {
+   "char": "罢",
+   "level": "A",
+   "pinyin": "pí",
+   "context": "或鼓或罢",
+   "file": "61_中孚.md",
+   "freq": 1,
+   "reason": "通疲；bà 为停止",
+   "status": "planned"
+  },
+  {
+   "char": "莫",
+   "level": "A",
+   "pinyin": "mù",
+   "context": "莫夜有戎",
+   "file": "43_夬.md",
+   "freq": 20,
+   "reason": "通暮；mò 为不要",
+   "status": "planned"
+  },
+  {
+   "char": "乐",
+   "level": "A",
+   "pinyin": "yuè",
+   "context": "作乐崇德",
+   "file": "16_豫.md",
+   "freq": 6,
+   "reason": "音乐；lè 为快乐",
+   "status": "planned"
+  },
+  {
+   "char": "王",
+   "level": "A",
+   "pinyin": "wàng",
+   "context": "可以王矣",
+   "file": "07_师.md",
+   "freq": 37,
+   "reason": "动词王天下；wáng 为君王",
+   "status": "planned"
+  },
+  {
+   "char": "相",
+   "level": "A",
+   "pinyin": "xiàng",
+   "context": "辅相天地之宜",
+   "file": "11_泰.md",
+   "freq": 37,
+   "reason": "辅相；xiāng 为互相",
+   "status": "planned"
+  },
+  {
+   "char": "重",
+   "level": "A",
+   "pinyin": "chóng",
+   "context": "重刚而不中",
+   "file": "01_乾.md",
+   "freq": 10,
+   "reason": "重叠；zhòng 为轻重",
+   "status": "planned"
+  },
+  {
+   "char": "干",
+   "level": "A",
+   "pinyin": "gàn",
+   "context": "干父之蛊",
+   "file": "18_蛊.md",
+   "freq": 9,
+   "reason": "治理；gān 为河岸/干湿",
+   "status": "planned"
+  },
+  {
+   "char": "大",
+   "level": "A",
+   "pinyin": "tài",
+   "context": "保合大和",
+   "file": "01_乾.md",
+   "freq": 190,
+   "reason": "通太；dà 为大小",
+   "status": "planned"
+  },
+  {
+   "char": "与",
+   "level": "A",
+   "pinyin": "yù",
+   "context": "其孰能与于此",
+   "file": "The_Great_Treatise.md",
+   "freq": 48,
+   "reason": "参与；yǔ 为和",
+   "status": "planned"
+  },
+  {
+   "char": "剥",
+   "level": "A",
+   "pinyin": "bō",
+   "context": "剥床以足",
+   "file": "23_剥.md",
+   "freq": 17,
+   "reason": "卦名；bāo 为口语剥皮",
+   "status": "planned"
+  },
+  {
+   "char": "辟",
+   "level": "A",
+   "pinyin": "bì / pì",
+   "context": "俭德辟难",
+   "file": "12_否.md",
+   "freq": 4,
+   "reason": "通避 / 开",
+   "status": "planned"
+  },
+  {
+   "char": "佃",
+   "level": "A",
+   "pinyin": "tián",
+   "context": "以佃以渔",
+   "file": "The_Great_Treatise.md",
+   "freq": 1,
+   "reason": "通畋；diàn 为佃户",
+   "status": "planned"
+  },
+  {
+   "char": "参",
+   "level": "A",
+   "pinyin": "sān",
+   "context": "参伍以变",
+   "file": "The_Great_Treatise.md",
+   "freq": 2,
+   "reason": "三；shēn 为人参",
+   "status": "planned"
+  },
+  {
+   "char": "丧",
+   "level": "A",
+   "pinyin": "sāng / sàng",
+   "context": "不丧匕鬯",
+   "file": "51_震.md",
+   "freq": 15,
+   "reason": "丧失 / 丧事",
+   "status": "planned"
+  },
+  {
+   "char": "数",
+   "level": "B",
+   "pinyin": "shù",
+   "context": "天数五",
+   "file": "The_Great_Treatise.md",
+   "freq": 15,
+   "reason": "语料皆 shù；shǔ 未用",
+   "status": "planned"
+  },
+  {
+   "char": "龟",
+   "level": "B",
+   "pinyin": "guī",
+   "context": "舍尔灵龟",
+   "file": "27_颐.md",
+   "freq": 5,
+   "reason": "语料皆 guī；jūn 未用",
+   "status": "planned"
+  },
+  {
+   "char": "女",
+   "level": "B",
+   "pinyin": "nǚ",
+   "context": "女子贞不字",
+   "file": "03_屯.md",
+   "freq": 34,
+   "reason": "语料皆 nǚ；rǔ 未用",
+   "status": "planned"
+  },
+  {
+   "char": "亡",
+   "level": "B",
+   "pinyin": "wáng",
+   "context": "其亡其亡",
+   "file": "12_否.md",
+   "freq": 33,
+   "reason": "语料皆 wáng；wú 未用",
+   "status": "planned"
+  },
+  {
+   "char": "能",
+   "level": "B",
+   "pinyin": "néng",
+   "context": "能以众正",
+   "file": "07_师.md",
+   "freq": 31,
+   "reason": "语料皆 néng；nài 未用",
+   "status": "planned"
+  },
+  {
+   "char": "应",
+   "level": "B",
+   "pinyin": "yìng",
+   "context": "同声相应",
+   "file": "01_乾.md",
+   "freq": 30,
+   "reason": "语料皆 yìng；yīng 未用",
+   "status": "planned"
+  },
+  {
+   "char": "藏",
+   "level": "B",
+   "pinyin": "cáng",
+   "context": "阳气潜藏",
+   "file": "01_乾.md",
+   "freq": 7,
+   "reason": "语料皆 cáng；zàng 未用",
+   "status": "planned"
+  },
+  {
+   "char": "分",
+   "level": "B",
+   "pinyin": "fēn",
+   "context": "刚柔分",
+   "file": "21_噬嗑.md",
+   "freq": 7,
+   "reason": "语料皆 fēn；fèn 未用",
+   "status": "planned"
+  },
+  {
+   "char": "反",
+   "level": "B",
+   "pinyin": "fǎn",
+   "context": "反复其道",
+   "file": "24_复.md",
+   "freq": 14,
+   "reason": "语料皆 fǎn；fàn 未用",
+   "status": "planned"
+  },
+  {
+   "char": "当",
+   "level": "B",
+   "pinyin": "dāng",
+   "context": "位当也",
+   "file": "63_既济.md",
+   "freq": 14,
+   "reason": "语料皆 dāng；dàng 未用",
+   "status": "planned"
+  },
+  {
+   "char": "正",
+   "level": "B",
+   "pinyin": "zhèng",
+   "context": "中正",
+   "file": "01_乾.md",
+   "freq": 48,
+   "reason": "语料皆 zhèng；zhēng 未用",
+   "status": "planned"
+  },
+  {
+   "char": "中",
+   "level": "B",
+   "pinyin": "zhōng",
+   "context": "中正",
+   "file": "01_乾.md",
+   "freq": 101,
+   "reason": "语料皆 zhōng；zhòng 未用",
+   "status": "planned"
+  },
+  {
+   "char": "食",
+   "level": "B",
+   "pinyin": "shí",
+   "context": "食旧德",
+   "file": "06_讼.md",
+   "freq": 19,
+   "reason": "sì 旧读存疑，暂 B",
+   "status": "planned"
+  },
+  {
+   "char": "车",
+   "level": "B",
+   "pinyin": "chē",
+   "context": "舍车而徒",
+   "file": "22_贲.md",
+   "freq": 4,
+   "reason": "jū 旧读存疑，暂 B",
+   "status": "planned"
+  },
+  {
+   "char": "行",
+   "level": "B",
+   "pinyin": "xíng",
+   "context": "德行恒易",
+   "file": "The_Great_Treatise.md",
+   "freq": 112,
+   "reason": "xìng/háng 旧读存疑，暂 B",
+   "status": "planned"
+  },
+  {
+   "char": "观",
+   "level": "B",
+   "pinyin": "guān",
+   "context": "盥而不荐",
+   "file": "20_观.md",
+   "freq": 43,
+   "reason": "guàn 旧读存疑",
+   "status": "planned"
+  },
+  {
+   "char": "比",
+   "level": "B",
+   "pinyin": "bǐ",
+   "context": "比之自内",
+   "file": "08_比.md",
+   "freq": 18,
+   "reason": "bì 作比邻/亲近，存疑",
+   "status": "planned"
+  }
+ ]
+}

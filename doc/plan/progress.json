@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "updated": "2026-11-30",
+  "corpus": {
+    "files": 68,
+    "chars": 15744,
+    "unique_chars": 1318,
+    "levels": { "一级": 1085, "二级": 169, "三级": 22, "表外": 42 },
+    "non_first_level": 233
+  },
+  "stages": {
+    "0_corpus": { "status": "done", "files": 68, "chars": 15744 },
+    "1_classify": {
+      "status": "done",
+      "pool": 233,
+      "first_level_candidates": 48,
+      "a_assigned": 130,
+      "b_assigned": 151,
+      "planned_total": 281,
+      "breakdown": {
+        "表外": { "a": 42, "b": 0 },
+        "三级": { "a": 22, "b": 0 },
+        "二级": { "a": 35, "b": 134 },
+        "一级": { "a": 31, "b": 17 }
+      },
+      "notes": "A 130 / B 151；一级候选见 doc/plan/一级多音候选.json"
+    },
+    "2_sources": {
+      "status": "pilot_done",
+      "zdic_sample": 8,
+      "zhengyi_sample": 1,
+      "notes": "汉典 #jbjs/#swjz/#kxzd 可解析；周易正義 <small>=王注，[疏]=孔疏"
+    },
+    "3_vocab": {
+      "status": "pilot",
+      "entries_done": 8,
+      "entries_target": 281,
+      "a_done": 8,
+      "b_done": 0,
+      "last_char": "筮"
+    },
+    "4_annotations": {
+      "status": "pilot",
+      "rows_done": 3,
+      "rows_target": "150-250",
+      "hexagrams_done": 1,
+      "last_id": "A0003"
+    },
+    "5_translation": {
+      "status": "pilot",
+      "rows_translated": 3,
+      "notes": "试点 3 条已补 quote_translation / note_translation"
+    },
+    "6_validation": {
+      "status": "partial",
+      "json_valid": true,
+      "jsonl_valid": true,
+      "quote_hits": "3/3",
+      "notes": "词表 JSON 与注疏 JSONL 语法通过；原句均能在本地文件命中；A/B 计数 130/151/281"
+    }
+  },
+  "open_items": [
+    "把 281 条定级展开为词表正文（现完成 8 条）",
+    "抓取 64 卦《周易正義》页面并建映射",
+    "处理说文/康熙未收的简体字头（回退繁体）",
+    "把试点 3 条注疏扩展为 150–250 条"
+  ]
+}
