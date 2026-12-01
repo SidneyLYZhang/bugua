@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updated": "2026-12-01",
+  "shortlist": "doc/plan/注疏短名單.jsonl",
+  "shortlist_sha256": "32cc9d2f099cabdae50a7aa30ad38d0cf701b3d45392a5457f55dfa311069713",
+  "total": 214,
+  "batches": [
+    {"batch": 1, "first_id": "A0004", "last_id": "A0035", "count": 32, "rows": 32, "label": "乾至履", "status": "done", "file": "batches/01_A0004-A0035.jsonl", "sha256": "cf4c00bd8afd325f61fdb5e9249244d103e7a5afdfc72b607932c29c6c90f318"},
+    {"batch": 2, "first_id": "A0036", "last_id": "A0064", "count": 29, "rows": 29, "label": "泰至噬嗑", "status": "done", "file": "batches/02_A0036-A0064.jsonl", "sha256": "c4191020cb019990997c7db907c6c46c93ac313ecde392ca13c60e9b7d5c3e27", "skipped_duplicates": ["A0038"]},
+    {"batch": 3, "first_id": "A0065", "last_id": "A0094", "count": 30, "rows": 30, "label": "贲至遁", "status": "done", "file": "batches/03_A0065-A0094.jsonl", "sha256": "540b3be9fd9adc8441b79caacc7c2f308619f3a58e87e6aba91803e9ab711c1e"},
+    {"batch": 4, "first_id": "A0095", "last_id": "A0122", "count": 28, "rows": 28, "label": "大壮至姤", "status": "done", "file": "batches/04_A0095-A0122.jsonl", "sha256": "61112a230ce9c57df418c2c44889034ccaf288926dca97aff6a9cb28b04fbc13"},
+    {"batch": 5, "first_id": "A0123", "last_id": "A0151", "count": 29, "rows": 29, "label": "萃至归妹", "status": "done", "file": "batches/05_A0123-A0151.jsonl", "sha256": "723ef6836625489fde49b187b2a6e2749fb244689d17f190f9360048c304c137"},
+    {"batch": 6, "first_id": "A0152", "last_id": "A0183", "count": 32, "rows": 32, "label": "丰至未济", "status": "done", "file": "batches/06_A0152-A0183.jsonl", "sha256": "79c75431d00905139a395d80d29102546315ccb967d4a07a01a8b040a22089ed"},
+    {"batch": 7, "first_id": "A0184", "last_id": "A0217", "count": 34, "rows": 34, "label": "四传", "status": "done", "file": "batches/07_A0184-A0217.jsonl", "sha256": "53f9df0e86f0addcd660a8ca35ddda2648eb3837493beb1303d2fc65ad6cf660"}
+  ],
+  "completed": 214,
+  "merged_rows": 216,
+  "skipped_duplicates": [{"id": "A0038", "duplicate_of": "A0003"}],
+  "status": "done"
+}

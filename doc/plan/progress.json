@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "corpus": {
     "files": 68,
     "chars": 15744,
@@ -14,6 +14,8 @@
       "status": "done",
       "pool": 233,
       "first_level_candidates": 48,
+      "detail_rows": 281,
+      "detail_file": "doc/plan/字表明细.tsv",
       "a_assigned": 130,
       "b_assigned": 151,
       "planned_total": 281,
@@ -23,46 +25,104 @@
         "二级": { "a": 35, "b": 134 },
         "一级": { "a": 31, "b": 17 }
       },
-      "notes": "A 130 / B 151；一级候选见 doc/plan/一级多音候选.json"
+      "notes": "A 130 / B 151；明细 281 行见 doc/plan/字表明细.tsv"
     },
     "2_sources": {
-      "status": "pilot_done",
-      "zdic_sample": 8,
-      "zhengyi_sample": 1,
-      "notes": "汉典 #jbjs/#swjz/#kxzd 可解析；周易正義 <small>=王注，[疏]=孔疏"
+      "status": "done",
+      "zdic_total": 281,
+      "zdic_ok": 261,
+      "zdic_partial": 20,
+      "zdic_not_found": 0,
+      "fallback_count": 84,
+      "source_supplemented": 20,
+      "shuowen_resolved": 8,
+      "supplement_only": 12,
+      "cache": "%TEMP%/yijing_notes/zdic",
+      "notes": "汉典原始采集 261 ok / 20 partial；20 个空《说文》条目已补《说文解字注》《玉篇》《广韵》《集韵》《康熙字典》等来源，8 字改判为《说文》正篆、或体、新附或段注校正字。"
     },
     "3_vocab": {
-      "status": "pilot",
-      "entries_done": 8,
+      "status": "done",
+      "entries_done": 281,
       "entries_target": 281,
-      "a_done": 8,
-      "b_done": 0,
-      "last_char": "筮"
+      "a_done": 130,
+      "b_done": 151,
+      "last_char": "比",
+      "batches": [
+        { "id": "A06", "total": 16, "done": 16, "status": "done" },
+        { "id": "A07", "total": 15, "done": 15, "status": "done" },
+        { "id": "A04", "total": 18, "done": 18, "status": "done" },
+        { "id": "A05", "total": 17, "done": 17, "status": "done" },
+        { "id": "A03", "total": 22, "done": 22, "status": "done" },
+        { "id": "A01", "total": 21, "done": 21, "status": "done" },
+        { "id": "A02", "total": 21, "done": 21, "status": "done" },
+        { "id": "B01", "total": 34, "done": 34, "status": "done" },
+        { "id": "B02", "total": 34, "done": 34, "status": "done" },
+        { "id": "B03", "total": 33, "done": 33, "status": "done" },
+        { "id": "B04", "total": 33, "done": 33, "status": "done" },
+        { "id": "B05", "total": 17, "done": 17, "status": "done" }
+      ]
     },
     "4_annotations": {
-      "status": "pilot",
-      "rows_done": 3,
-      "rows_target": "150-250",
-      "hexagrams_done": 1,
-      "last_id": "A0003"
+      "status": "done",
+      "page_map": "done",
+      "pages_cached": 64,
+      "map_file": "doc/plan/正義页面映射.json",
+      "map_tsv": "doc/plan/正義页面映射.tsv",
+      "cache": "%TEMP%/yijing_notes/zhengyi",
+      "page_bytes": 1037314,
+      "shu_style": { "[疏]": 63, "【疏】": 1 },
+      "sishu_page_map": "done",
+      "sishu_pages_cached": 34,
+      "sishu_map_file": "doc/plan/正義四傳映射.json",
+      "sishu_map_tsv": "doc/plan/正義四傳映射.tsv",
+      "sishu_cache": "%TEMP%/yijing_notes/sishu",
+      "candidates": 2437,
+      "candidates_hex": 1869,
+      "candidates_sishu": 568,
+      "shortlist": 214,
+      "shortlist_hex": 180,
+      "shortlist_sishu": 34,
+      "shortlist_file": "doc/plan/注疏短名單.jsonl",
+      "shortlist_ids": "A0004-A0217",
+      "shortlist_status": "draft",
+      "translation_dir": "doc/plan/注疏翻译",
+      "translation_batches": 7,
+      "translated_shortlist_rows": 214,
+      "skipped_duplicates": ["A0038->A0003"],
+      "sishu_quota": { "系辞上": 9, "系辞下": 7, "说卦": 9, "序卦": 5, "杂卦": 4 },
+      "rows_done": 216,
+      "rows_draft": 0,
+      "rows_target": 216,
+      "final_file": "assets/注释/注疏表.jsonl",
+      "hexagrams_done": 64,
+      "last_id": "A0217"
     },
     "5_translation": {
-      "status": "pilot",
-      "rows_translated": 3,
-      "notes": "试点 3 条已补 quote_translation / note_translation"
+      "status": "done",
+      "rows_translated": 216,
+      "shortlist_translated": 214,
+      "pilot_rows": 3,
+      "batches": 7,
+      "batch_sizes": [32, 29, 30, 28, 29, 32, 34],
+      "last_translated_id": "A0217",
+      "notes": "7 批覆盖层完成；A0038 与试点 A0003 重复，合并时剔除；A0184 注家归属与 A0196 章节错配已修正"
     },
     "6_validation": {
-      "status": "partial",
+      "status": "done",
       "json_valid": true,
       "jsonl_valid": true,
-      "quote_hits": "3/3",
-      "notes": "词表 JSON 与注疏 JSONL 语法通过；原句均能在本地文件命中；A/B 计数 130/151/281"
+      "vocab_check": "281/281, issues=0",
+      "markdown": "注疏表 216 条 / 190 个原句组；词表 A 130 / B 151",
+      "zhengyi_map": "64/64 ok",
+      "sishu_map": "34/34 ok",
+      "candidates": "2437 rows, quote hit 2437/2437",
+      "shortlist": "214 rows, errors=0, warnings=0",
+      "annotations": "216 rows, errors=0, warnings=0",
+      "merge_check": "216 rows, equal=true",
+      "render_check": "216 rows, equal=true",
+      "quote_hits": "216/216",
+      "notes": "词表、映射、候选、短名单、翻译覆盖层、主数据与 Markdown 均通过；20 个空《说文》条目已补源，8 字改判；A0038 重复项已剔除"
     }
   },
-  "open_items": [
-    "把 281 条定级展开为词表正文（现完成 8 条）",
-    "抓取 64 卦《周易正義》页面并建映射",
-    "处理说文/康熙未收的简体字头（回退繁体）",
-    "把试点 3 条注疏扩展为 150–250 条"
-  ]
+  "open_items": []
 }
