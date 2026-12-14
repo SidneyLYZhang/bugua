@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { ArrowRight, CircleDot, RotateCcw, ShieldCheck } from 'lucide-react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import CoinRitual from '../components/CoinRitual'
 import ReadingResult from '../components/ReadingResult'
 import SectionHeading from '../components/SectionHeading'
@@ -71,6 +71,7 @@ export default function Divination() {
           <label className="time-field">时间范围（可选）<input value={timeframe} onChange={(e) => setTimeframe(e.target.value)} placeholder="例如：未来三个月" maxLength={40} /></label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button type="submit" className="ritual-action">确认问题，开始{method === 'coin' ? '六掷' : '十八变'}<ArrowRight /></button>
+          <Link to="/read" className="text-link manual-entry">已经在别处占完了？直接输入六爻数值<ArrowRight size={14} /></Link>
         </section>
         <aside className="setup-aside">
           <ShieldCheck size={28} />

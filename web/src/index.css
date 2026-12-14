@@ -1062,3 +1062,38 @@ td { min-width: 72px; }
 @media (max-width: 640px) {
   .chapter-pictures { grid-template-columns: 1fr; gap: 20px; }
 }
+
+/* ---------- 手动解卦（/read） ---------- */
+.manual-read-page .divination-setup { margin-top: 32px; }
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 4px 0 20px;
+  cursor: pointer;
+}
+.checkbox-field input { margin-top: 2px; accent-color: var(--p-cinnabar); }
+.manual-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+.value-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-primary);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.value-legend strong { color: var(--p-cinnabar); font-size: 14px; margin-right: 4px; }
+.back-link { margin-bottom: 20px; display: inline-flex; align-items: center; gap: 6px; }

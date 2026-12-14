@@ -7,6 +7,7 @@ import Divination from './pages/Divination'
 import HexagramDetail from './pages/HexagramDetail'
 import History from './pages/History'
 import Home from './pages/Home'
+import ManualRead from './pages/ManualRead'
 import Methods from './pages/Methods'
 import Notes from './pages/Notes'
 import TreatiseDetail from './pages/TreatiseDetail'
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/notes" element={<Notes />} />
         <Route path="/methods" element={<Methods />} />
         <Route path="/divination" element={<Divination />} />
+        <Route path="/read" element={<ManualRead />} />
         <Route path="/history" element={<History />} />
         <Route path="/books" element={<Books />} />
         <Route path="/about" element={<About />} />
