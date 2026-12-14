@@ -121,8 +121,16 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/fakestatic
           echo '<!doctype html><title>ok</title>' > /tmp/fakestatic/index.html
-          STATIC_DIR=/tmp/fakestatic PORT=8099 BUGUA_MAX_BODY=4096 node server/server.mjs &
+          # 无密钥实例：验证鉴权先于读体，直接 401
+          STATIC_DIR=/tmp/fakestatic PORT=8098 BUGUA_MAX_BODY=4096 node server/server.mjs &
+          # 有密钥实例：鉴权通过后才会读体，才能验证 413
+          STATIC_DIR=/tmp/fakestatic PORT=8099 BUGUA_MAX_BODY=4096 BUGUA_API_KEY=sk-ci-placeholder node server/server.mjs &
           sleep 1
-          curl -fsS http://127.0.0.1:8099/api/health | tee /dev/stderr | grep -q '"proxy":true'
+          health=$(curl -fsS http://127.0.0.1:8099/api/health)
+          echo "$health"
+          echo "$health" | grep -q '"proxy":true'
+          echo "$health" | grep -q '"serverKey":true'
+          noKey=$(curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8098/api/llm -H 'content-type: application/json' -d '{}')
+          test "$noKey" = "401" || { echo "::error::无密钥应为 401，实得 $noKey"; exit 1; }
           code=$(head -c 8000 /dev/zero | tr '\0' 'x' | curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8099/api/llm -H 'content-type: application/json' --data-binary @-)
           test "$code" = "413" || { echo "::error::超限请求应为 413，实得 $code"; exit 1; }

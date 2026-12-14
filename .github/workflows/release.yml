@@ -9,6 +9,10 @@ on:
         description: 版本号（不带 v，如 1.0.0）
         required: true
 
+env:
+  # GHCR 要求仓库名全小写，而 GitHub 的表达式没有转小写函数，故在此显式写一次。
+  IMAGE: ghcr.io/sidneylzhang/bugua
+
 permissions:
   contents: write
   packages: write
@@ -30,7 +34,7 @@ jobs:
           - os: macos-latest
             target: aarch64-apple-darwin
             asset: bugua-macos-arm64
-          - os: macos-13
+          - os: macos-15-intel
             target: x86_64-apple-darwin
             asset: bugua-macos-x86_64
           - os: windows-latest
@@ -59,21 +63,18 @@ jobs:
           mkdir -p out
           cp "$SRC" "out/${{ matrix.asset }}"
           ls -l out/
-      - name: 冒烟测试（原生平台）
-        if: matrix.target != 'x86_64-unknown-linux-musl' || runner.os == 'Linux'
+      - name: 冒烟测试
         shell: bash
         run: |
           set -euo pipefail
+          # 四个目标都由同架构的 runner 构建；若日后 runner 换架构则跳过执行验证。
+          case "${{ matrix.target }}" in
+            aarch64-apple-darwin) [ "$(uname -m)" = "arm64" ] || { echo "架构不符，跳过"; exit 0; } ;;
+            x86_64-apple-darwin) [ "$(uname -m)" = "x86_64" ] || { echo "架构不符，跳过"; exit 0; } ;;
+          esac
           BIN="out/${{ matrix.asset }}"
-          if [ "${{ runner.os }}" = "Windows" ]; then
-            OUT=$("$BIN" read 789786 --json)
-          elif [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.target }}" = "x86_64-unknown-linux-musl" ]; then
-            OUT=$("$BIN" read 789786 --json)
-          else
-            # 交叉产物不在本机同架构时跳过执行验证，交由 CI 的 cli 作业覆盖
-            echo "跳过跨架构执行：${{ matrix.target }}"
-            exit 0
-          fi
+          OUT=$("$BIN" read 789786 --json)
+          echo "$OUT" | head -c 200; echo
           echo "$OUT" | grep -q '"index": 55'
           echo "$OUT" | grep -q '"上六"'
       - uses: actions/upload-artifact@v4
@@ -98,8 +99,11 @@ jobs:
         id: meta
         run: |
           set -euo pipefail
-          REF="${{ github.ref_name }}"
-          VERSION="${REF#v}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
           [ -z "$VERSION" ] && VERSION="0.0.0"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
@@ -108,8 +112,8 @@ jobs:
           file: Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ steps.meta.outputs.version }}
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ steps.meta.outputs.version }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.version=${{ steps.meta.outputs.version }}
@@ -136,6 +140,9 @@ jobs:
           npm ci
           npm run build
       - uses: actions/configure-pages@v5
+        with:
+          # 首次运行需要把 Pages 站点建起来；之后该参数是幂等的。
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
@@ -153,12 +160,6 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
-      - name: 生成校验和
-        run: |
-          set -euo pipefail
-          cd artifacts
-          sha256sum * > SHA256SUMS.txt
-          cat SHA256SUMS.txt
       - name: 收集 Skills 与部署文件
         run: |
           set -euo pipefail
@@ -166,8 +167,19 @@ jobs:
           cp -r skills/bugua-* artifacts/skills/
           cp skills/README.md artifacts/skills/README.md
           cp server/README.md artifacts/DEPLOY.md
+          cd artifacts
+          zip -qr bugua-skills.zip skills
+          rm -rf skills
+      - name: 生成校验和
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum bugua-* DEPLOY.md > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
+          # 由 tag 触发时用 tag 名；手工 dispatch 时用输入的版本号拼 v 前缀。
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
           draft: false
           generate_release_notes: true
           body: |
@@ -176,7 +188,7 @@ jobs:
             | 产物 | 获取方式 |
             |---|---|
             | CLI | 下方 `bugua-*` 单个可执行文件，解压即用，无需安装运行时 |
-            | Web | `docker run -p 8080:8080 -e BUGUA_API_KEY=… ghcr.io/${{ github.repository }}:latest` |
+            | Web | `docker run -p 8080:8080 -e BUGUA_API_KEY=… ${{ env.IMAGE }}:latest` |
             | Skills | 下方 `skills/` 目录，整体复制到客户端技能目录即可 |
 
             ### CLI 快速验证
@@ -197,5 +209,6 @@ jobs:
 
             传统占筮没有可靠的科学预测效力。本项目只做文本研读与方法复原，不作事件预测，不判断灵验。
           files: |
-            artifacts/*
+            artifacts/bugua-*
+            artifacts/DEPLOY.md
             artifacts/SHA256SUMS.txt
