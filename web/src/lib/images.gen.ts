@@ -14,6 +14,7 @@ export interface Picture {
   alt: string
   license: string
   credit: string
+  author: string
   source: string
 }
 
@@ -29,6 +30,7 @@ export const pictures: Picture[] = [
     alt: '封面或导言，呼应「伏羲画卦」的传说起点',
     license: '公有领域',
     credit: 'File:Guo Xu album dated 1503 (1).jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Guo_Xu_album_dated_1503_%281%29.jpg',
   },
   {
@@ -42,6 +44,7 @@ export const pictures: Picture[] = [
     alt: '「卜」字小篆写法，与《说文解字》所用字形相合',
     license: '公有领域',
     credit: 'File:卜-seal.svg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E5%8D%9C-seal.svg',
   },
   {
@@ -55,6 +58,7 @@ export const pictures: Picture[] = [
     alt: '「卜」字甲骨文写法，一竖一横，正是一道兆纹之形',
     license: '公有领域',
     credit: 'File:卜-oracle.svg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E5%8D%9C-oracle.svg',
   },
   {
@@ -68,6 +72,7 @@ export const pictures: Picture[] = [
     alt: '库林—方法敛旧藏甲骨，刻辞内容正是问「未来十日有无祸事」，与文中「癸巳卜，㱿贞，旬亡祸」句式直接对应',
     license: 'CC0',
     credit: 'File:Oracle bone from the Couling-Chalfant collection.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Oracle_bone_from_the_Couling-Chalfant_collection.jpg',
   },
   {
@@ -81,6 +86,7 @@ export const pictures: Picture[] = [
     alt: '《周礼》注疏书影',
     license: '公有领域',
     credit: 'File:Commentaries on the Rites of Zhou.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Commentaries_on_the_Rites_of_Zhou.jpg',
   },
   {
@@ -94,6 +100,7 @@ export const pictures: Picture[] = [
     alt: '《尚书》注解本书影（美国国会图书馆藏）',
     license: '公有领域',
     credit: 'File:Annotated Edition of “The Book of Documents” WDL11378.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Annotated_Edition_of_%E2%80%9CThe_Book_of_Documents%E2%80%9D_WDL11378.jpg',
   },
   {
@@ -107,6 +114,7 @@ export const pictures: Picture[] = [
     alt: '商代武丁时期宾组贞人刻辞牛肩胛骨',
     license: 'CC0',
     credit: 'File:Shang Inscribed Ox Scapula (for divination).jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Shang_Inscribed_Ox_Scapula_%28for_divination%29.jpg',
   },
   {
@@ -120,6 +128,7 @@ export const pictures: Picture[] = [
     alt: '大型牛骨刻辞墨拓本',
     license: '公有领域',
     credit: 'File:Shang dynasty inscribed scapula Ink rubbing.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Shang_dynasty_inscribed_scapula_Ink_rubbing.jpg',
   },
   {
@@ -133,6 +142,7 @@ export const pictures: Picture[] = [
     alt: '占筮用的五十根蓍草茎',
     license: 'CC BY-SA 4.0',
     credit: 'File:Yarrow stalks for I Ching.JPG',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Yarrow_stalks_for_I_Ching.JPG',
   },
   {
@@ -146,6 +156,7 @@ export const pictures: Picture[] = [
     alt: '蓍草（*Achillea millefolium*）植株',
     license: 'CC BY-SA 4.0',
     credit: 'File:Yarrow (Achillea millefolium).jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Yarrow_%28Achillea_millefolium%29.jpg',
   },
   {
@@ -159,6 +170,7 @@ export const pictures: Picture[] = [
     alt: '清高宗御笔《诗经》图写本',
     license: '公有领域',
     credit: 'File:Shi Jing.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Shi_Jing.jpg',
   },
   {
@@ -172,6 +184,7 @@ export const pictures: Picture[] = [
     alt: '《说文解字注》书影',
     license: '公有领域',
     credit: 'File:Shuowen Jiezi Zhu, page 1.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Shuowen_Jiezi_Zhu%2C_page_1.jpg',
   },
   {
@@ -185,6 +198,7 @@ export const pictures: Picture[] = [
     alt: '商代武丁时期刻辞龟腹甲，中国国家博物馆藏',
     license: 'CC0',
     credit: 'File:Shang Inscribed Tortoise Plastron (for divination).jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Shang_Inscribed_Tortoise_Plastron_%28for_divination%29.jpg',
   },
   {
@@ -198,6 +212,7 @@ export const pictures: Picture[] = [
     alt: '卦象结构示意图（以既济卦为例），标出六爻次序、自下而上、上下卦、阴阳爻',
     license: '本项目自撰',
     credit: '自绘（scripts/_draw_hexagram.py）',
+    author: '',
     source: '',
   },
   {
@@ -211,6 +226,7 @@ export const pictures: Picture[] = [
     alt: '宋刻本《周易》书影',
     license: '公有领域',
     credit: 'File:I Ching Song Dynasty print.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:I_Ching_Song_Dynasty_print.jpg',
   },
   {
@@ -224,6 +240,7 @@ export const pictures: Picture[] = [
     alt: '曲阜孔府藏孔子像（裁剪版）',
     license: '公有领域',
     credit: 'File:Cropped version of Confucius Portrait, Kongzi Family Mansion, Qufu (13044335945).jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Cropped_version_of_Confucius_Portrait%2C_Kongzi_Family_Mansion%2C_Qufu_%2813044335945%29.jpg',
   },
   {
@@ -237,6 +254,7 @@ export const pictures: Picture[] = [
     alt: '《春秋左氏传》书影',
     license: '公有领域',
     credit: 'File:春秋左氏傳.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3.jpg',
   },
   {
@@ -250,6 +268,7 @@ export const pictures: Picture[] = [
     alt: '战国竹简',
     license: 'CC0',
     credit: 'File:Ancient Chinese Writing on Warring States Bamboo Slips 1.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Ancient_Chinese_Writing_on_Warring_States_Bamboo_Slips_1.jpg',
   },
   {
@@ -263,6 +282,7 @@ export const pictures: Picture[] = [
     alt: '《前汉书》宋福唐郡庠刻宋元递修本，所示为《刑法志》首页',
     license: 'CC BY-SA 4.0',
     credit: 'File:前漢書宋福唐郡庠刻宋元遞修本.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E5%89%8D%E6%BC%A2%E6%9B%B8%E5%AE%8B%E7%A6%8F%E5%94%90%E9%83%A1%E5%BA%A0%E5%88%BB%E5%AE%8B%E5%85%83%E9%81%9E%E4%BF%AE%E6%9C%AC.jpg',
   },
   {
@@ -276,6 +296,7 @@ export const pictures: Picture[] = [
     alt: '《史记》书影',
     license: '公有领域',
     credit: 'File:史记.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E5%8F%B2%E8%AE%B0.jpg',
   },
   {
@@ -289,6 +310,7 @@ export const pictures: Picture[] = [
     alt: '敦煌星图（约公元700年）',
     license: '公有领域',
     credit: 'File:Dunhuang star map.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Dunhuang_star_map.jpg',
   },
   {
@@ -302,6 +324,7 @@ export const pictures: Picture[] = [
     alt: '东汉画像石墓门（南阳汉画馆藏），朱雀铺首衔环题材',
     license: 'CC0',
     credit: 'File:Eastern Han Stone Tomb Doors.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Eastern_Han_Stone_Tomb_Doors.jpg',
   },
   {
@@ -315,6 +338,7 @@ export const pictures: Picture[] = [
     alt: '王弼半身像，南薰殿旧藏，台北故宫博物院藏',
     license: '公有领域',
     credit: 'File:至聖先賢半身像 冊-107-王弼.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E8%87%B3%E8%81%96%E5%85%88%E8%B3%A2%E5%8D%8A%E8%BA%AB%E5%83%8F_%E5%86%8A-107-%E7%8E%8B%E5%BC%BC.jpg',
   },
   {
@@ -328,6 +352,7 @@ export const pictures: Picture[] = [
     alt: '郭璞像',
     license: '公有领域',
     credit: 'File:Guo Pu.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Guo_Pu.jpg',
   },
   {
@@ -341,6 +366,7 @@ export const pictures: Picture[] = [
     alt: '《四库全书》封面书影',
     license: '公有领域',
     credit: 'File:The Complete Library in Four Sections (Siku Quanshu) WDL3020.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:The_Complete_Library_in_Four_Sections_%28Siku_Quanshu%29_WDL3020.jpg',
   },
   {
@@ -354,6 +380,7 @@ export const pictures: Picture[] = [
     alt: '《四库全书》提要正文页（美国国会图书馆藏）',
     license: '公有领域',
     credit: 'File:Siku 1.png',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Siku_1.png',
   },
   {
@@ -367,6 +394,7 @@ export const pictures: Picture[] = [
     alt: '孔颖达像，出《三才图会》',
     license: '公有领域',
     credit: 'File:Kong Yingda.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Kong_Yingda.jpg',
   },
   {
@@ -380,6 +408,7 @@ export const pictures: Picture[] = [
     alt: '敦煌星图北极紫微垣部分（约公元700年）',
     license: 'CC0',
     credit: 'File:Dunhuang Star Chart BLX273 OR8210S3326R2 8.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Dunhuang_Star_Chart_BLX273_OR8210S3326R2_8.jpg',
   },
   {
@@ -393,6 +422,7 @@ export const pictures: Picture[] = [
     alt: '伏羲六十四卦次序方图与圆图',
     license: '公有领域',
     credit: 'File:Fuxi order grid and circle (SBE vol 16, 1882).png',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Fuxi_order_grid_and_circle_%28SBE_vol_16%2C_1882%29.png',
   },
   {
@@ -406,6 +436,7 @@ export const pictures: Picture[] = [
     alt: '先天（伏羲）八卦方位图，配太极',
     license: 'CC0',
     credit: 'File:Yinyang Bagua Earlier Heaven Octagon.svg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Yinyang_Bagua_Earlier_Heaven_Octagon.svg',
   },
   {
@@ -419,6 +450,7 @@ export const pictures: Picture[] = [
     alt: '朱熹对镜自画像石刻拓本（福建博物院藏），公认较可靠的写实肖像',
     license: 'CC BY-SA 4.0',
     credit: 'File:Zhu Xi (stone rubbing, Fujian Museum).jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Zhu_Xi_%28stone_rubbing%2C_Fujian_Museum%29.jpg',
   },
   {
@@ -432,6 +464,7 @@ export const pictures: Picture[] = [
     alt: '朱熹半身像，南薰殿旧藏，台北故宫博物院藏',
     license: '公有领域',
     credit: 'File:至聖先賢半身像 冊-117-朱熹.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E8%87%B3%E8%81%96%E5%85%88%E8%B3%A2%E5%8D%8A%E8%BA%AB%E5%83%8F_%E5%86%8A-117-%E6%9C%B1%E7%86%B9.jpg',
   },
   {
@@ -445,6 +478,7 @@ export const pictures: Picture[] = [
     alt: '易图之一（朱熹《周易本义》系统）',
     license: '公有领域',
     credit: 'File:Shishutu.png',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Shishutu.png',
   },
   {
@@ -458,6 +492,7 @@ export const pictures: Picture[] = [
     alt: '程颐像',
     license: '公有领域',
     credit: 'File:宋崇政殿说书程颐.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E5%B4%87%E6%94%BF%E6%AE%BF%E8%AF%B4%E4%B9%A6%E7%A8%8B%E9%A2%90.jpg',
   },
   {
@@ -471,6 +506,7 @@ export const pictures: Picture[] = [
     alt: '邵雍半身像，南薰殿旧藏，台北故宫博物院藏',
     license: '公有领域',
     credit: 'File:至聖先賢半身像 冊-114-邵雍.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E8%87%B3%E8%81%96%E5%85%88%E8%B3%A2%E5%8D%8A%E8%BA%AB%E5%83%8F_%E5%86%8A-114-%E9%82%B5%E9%9B%8D.jpg',
   },
   {
@@ -484,6 +520,7 @@ export const pictures: Picture[] = [
     alt: '乾隆通宝铜钱正面',
     license: '公有领域',
     credit: 'File:Qianlong Tongbao (乾隆通寶) Fujian Mint - Michaelp42 01.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Qianlong_Tongbao_%28%E4%B9%BE%E9%9A%86%E9%80%9A%E5%AF%B6%29_Fujian_Mint_-_Michaelp42_01.jpg',
   },
   {
@@ -497,6 +534,7 @@ export const pictures: Picture[] = [
     alt: '乾隆通宝背面（满文局名）',
     license: '公有领域',
     credit: 'File:Qianlong Tongbao (乾隆通寶) Fujian Mint - Michaelp42 02.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Qianlong_Tongbao_%28%E4%B9%BE%E9%9A%86%E9%80%9A%E5%AF%B6%29_Fujian_Mint_-_Michaelp42_02.jpg',
   },
   {
@@ -510,6 +548,7 @@ export const pictures: Picture[] = [
     alt: '宋代八卦纹铜镜（台北故宫博物院藏）',
     license: 'CC0',
     credit: 'File:Song Bronze Bagua Mirror with Eight Trigrams Decor.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Song_Bronze_Bagua_Mirror_with_Eight_Trigrams_Decor.jpg',
   },
   {
@@ -523,6 +562,7 @@ export const pictures: Picture[] = [
     alt: '《永乐大典》书影',
     license: '公有领域',
     credit: 'File:Yongle Dadian Encyclopedia 1403.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Yongle_Dadian_Encyclopedia_1403.jpg',
   },
   {
@@ -536,6 +576,7 @@ export const pictures: Picture[] = [
     alt: '皮锡瑞像',
     license: '公有领域',
     credit: 'File:皮錫瑞.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:%E7%9A%AE%E9%8C%AB%E7%91%9E.jpg',
   },
   {
@@ -549,6 +590,7 @@ export const pictures: Picture[] = [
     alt: '顾炎武像，出《清代学者像》',
     license: '公有领域',
     credit: 'File:Gu yanwu.jpg',
+    author: '',
     source: 'https://commons.wikimedia.org/wiki/File:Gu_yanwu.jpg',
   },
 ]

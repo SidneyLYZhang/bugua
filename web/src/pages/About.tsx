@@ -22,7 +22,7 @@ export default function About() {
               {licensingPictures.map((picture) => (
                 <li key={picture.id}>
                   <span>{picture.alt}</span>
-                  <span>{picture.license} · {picture.credit}</span>
+                  <span>{picture.license}{picture.author ? ` · ${picture.author}` : ' · 作者待补'} · {picture.credit}</span>
                   {picture.source ? <a href={picture.source} target="_blank" rel="noreferrer">Commons 原页<ExternalLink size={12} /></a> : null}
                 </li>
               ))}

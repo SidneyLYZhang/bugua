@@ -28,6 +28,7 @@ export default function Figure({
         <span>{caption || picture.alt}</span>
         <span className="picture-credit">
           {needsCredit ? `${picture.license} · ` : ''}
+          {picture.author ? `${picture.author} · ` : ''}
           {picture.credit || '来源见版权页'}
           {picture.source ? (
             <>

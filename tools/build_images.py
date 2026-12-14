@@ -145,13 +145,16 @@ def parse_readme() -> tuple[dict[str, dict], dict[str, dict]]:
                     "alt": alt or key,
                 }
             continue
-        row = CREDIT_RE.match(line)
-        if row and in_credit:
-            key = base_name(row.group(1))
-            credit_of[key] = {
-                "commons": row.group(2).strip(),
-                "license": row.group(3).strip(),
-            }
+        if in_credit and line.startswith("|") and "`" in line:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 3 and cells[0].startswith("`"):
+                credit_of[base_name(cells[0].strip("`"))] = {
+                    "commons": cells[1],
+                    "license": cells[2],
+                    # 第 4 列留给作者：CC BY-SA 要求指明作者，缺这一列时
+                    # 前端退回到 Commons 原题，并在许可文件里标为待补。
+                    "author": cells[3] if len(cells) > 3 else "",
+                }
     return chapter_of, credit_of
 
 
@@ -294,6 +297,7 @@ def write_manifest(entries: list[dict]) -> None:
         "  alt: string",
         "  license: string",
         "  credit: string",
+        "  author: string",
         "  source: string",
         "}",
         "",
@@ -312,6 +316,7 @@ def write_manifest(entries: list[dict]) -> None:
         lines.append(f"    alt: {q(e.get('alt', ''))},")
         lines.append(f"    license: {q(e.get('license', ''))},")
         lines.append(f"    credit: {q(e.get('commons', ''))},")
+        lines.append(f"    author: {q(e.get('author', ''))},")
         lines.append(f"    source: {q(commons_url(e.get('commons', '')))},")
         lines.append("  },")
     lines += [
