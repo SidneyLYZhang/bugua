@@ -2,11 +2,13 @@
 
 三个可独立使用的 Agent 技能，全部**自包含、可离线**：数据已内嵌在各自 `data/` 目录，不需要安装本项目的 CLI，也不需要联网。
 
-| 技能 | 做什么 | 数据 |
+正文以各技能的 `SKILL.md` 为准，本表只是索引。
+
+| 技能 | 一句话 | 数据 |
 |---|---|---|
-| `bugua-divination` | 带你**亲手**走完揲蓍法（18 变）或铜钱法（6 掷），逐步校验数字 | `data/hexagram-table.txt`（64 卦一览，5 KB）|
-| `bugua-reading` | 由六位爻值（6/7/8/9）推本卦与变卦，按七条取主读文本，出研读式解读 | `data/hexagrams.txt`（经文全文，84 KB）、`data/notes-digest.txt`（注疏摘要，123 KB）|
-| `bugua-yijing-study` | 带读经文：学习路径、字音训诂、术语体系、常见误解 | `data/words.txt`（281 条字词，248 KB）|
+| `bugua-divination` | 带你**亲手**走完揲蓍法（18 变）或铜钱法（6 掷），每一变替你对账 | `data/hexagram-table.txt`（64 卦一览，5 KB）|
+| `bugua-reading` | 由六位爻值（6/7/8/9）**取辞**：定本卦变卦、按七条取主读文本、引原文与注疏 | `data/hexagrams.txt`（经文全文，84 KB）、`data/notes-digest.txt`（注疏摘要，123 KB）|
+| `bugua-yijing-study` | 带读经文：学习路径、读音与破读、训诂四法、术语与常见误解 | `data/words.txt`（281 条字词，248 KB）|
 
 ## 安装
 
