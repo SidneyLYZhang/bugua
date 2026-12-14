@@ -105,6 +105,31 @@ assets/注释/易读错字表.json           281 条字词
 - [doc/design/site-ia.md](doc/design/site-ia.md)：站点信息架构（21 条路由、四条用户旅程、体积与性能验收线）。
 - [doc/adr/](doc/adr/)：八份架构决策记录，含密钥威胁模型、零依赖 CLI、Web 双模式、GitHub Actions 发布。
 
+## 发布（维护者）
+
+CI 与发布全部在 GitHub 上完成（本机只能产出 Windows 二进制，见 [ADR 0008](doc/adr/0008-github-actions-as-sole-build-source.md)）。推一个 tag 就会自动产出三平台二进制、GHCR 镜像、Pages 静态站与带校验和的 Release：
+
+```bash
+git push origin main
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+- `ci.yml`：每次 push / PR 跑数据可重建断言、三平台 CLI 测试、4096 组交叉验证、Web 构建、服务端 413 冒烟。
+- `release.yml`：三平台二进制矩阵（含 Linux musl 静态版）、Docker 镜像推 GHCR、静态站发 Pages、Release 附 `SHA256SUMS.txt` 与 `skills/`。
+
+发布前本地自检：
+
+```bash
+python tools/build_dataset.py --check
+python tools/build_cli_data.py --check
+python tools/build_skills.py --check
+python tools/build_images.py --check
+cd cli && cargo test && cd ..
+python tools/verify_cli.py --full
+cd web && npm ci && npm run build && cd ..
+```
+
 ## 立场
 
 传统占筮没有可靠的科学预测效力。本项目只做三件事：**把文本整理好、把方法复原对、把出处标清楚**。它不作事件预测，不判断灵验，也不承诺准确率；医疗、法律、投资与涉及他人隐私的问题一律不答。
