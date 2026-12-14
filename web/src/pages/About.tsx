@@ -15,7 +15,7 @@ export default function About() {
           <section><p className="eyebrow">使用声明</p><h2>传统研读，不是预测承诺</h2><p>传统占筮没有可靠的科学预测效力。本站内容仅供古典文献学习、文化史研究与自我反思，不构成医疗、法律、投资或其他专业建议。重大现实决定应依据可核事实、专业意见和风险评估。</p></section>
         </article>
         <aside className="about-sidebar">
-          <section><p className="eyebrow">版权与许可</p><h2>保留来源，不改写第三方许可</h2><p>古籍原文本身多属公有领域。上传资料声明项目自撰与整理文本依 CC0 提供；其中引用中文维基文库等第三方来源的内容，仍依原出处所示许可使用，维基文库相关内容按 CC BY-SA 要求保留来源。汉典等页面的权利不因本站引用摘要而转移。</p><p>换言之，汇编资料中的 CC0 声明不覆盖另有许可的第三方引文；转载具体段落时，请随《征引文献台账》回到原页核对。</p><Link to="/history" className="text-link">查看征引文献台账</Link></section>
+          <section><p className="eyebrow">版权与许可</p><h2>四类内容，四条许可，互不覆盖</h2><p>代码依 <strong>MIT</strong>；项目自撰与整理的文本（历史小传、注疏白话、字词辨析）依 <strong>CC BY-SA 4.0</strong>；古籍原文属 <strong>公有领域</strong>；配图逐张标注（公有领域 / CC0 / CC BY-SA 4.0）。引用中文维基文库等第三方来源的段落，仍依原出处所示许可使用；汉典等页面的权利不因本站引用摘要而转移。</p><p>四类许可互不覆盖：转载文本不因此获得配图的授权，转载配图也不改变文本的许可。仓库根目录的 <code>LICENSE</code>、<code>LICENSE-CC-BY-SA-4.0.txt</code>、<code>LICENSE-IMAGES.md</code> 分别是三类许可的全文与台账；转载具体段落时，请随《征引文献台账》回到原页核对。</p><Link to="/history" className="text-link">查看征引文献台账</Link></section>
           <section><p className="eyebrow">图像来源</p><h2>逐张署名，不改写第三方许可</h2>
             <p>本站共 {pictures.length} 张配图，多来自 Wikimedia Commons，以公有领域与 CC0 为主；<strong>{licensingPictures.length} 张为 CC BY-SA 4.0，必须署名并以相同方式共享</strong>，逐条列在下表。转码只做尺寸与格式优化，不改变内容。</p>
             <ul className="credit-list">
