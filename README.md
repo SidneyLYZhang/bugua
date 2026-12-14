@@ -134,12 +134,12 @@ cd web && npm ci && npm run build && cd ..
 
 本仓库混合了代码、自撰文本、古籍原文与配图，四类分别授权，互不覆盖：
 
-| 内容 | 许可 | 全文 |
-| --- | --- | --- |
-| 代码：`cli/` `server/` `web/` `tools/` `scripts/` `.github/` | MIT | [LICENSE](LICENSE) |
-| 项目自撰文本：历史小传、注疏白话、字词辨析、本文档与设计文档 | CC BY-SA 4.0 | [LICENSE-CC-BY-SA-4.0.txt](LICENSE-CC-BY-SA-4.0.txt) |
-| 古籍原文：《周易》经传、王弼注、韩康伯注、孔颖达疏、朱熹《本义》等 | 公有领域 | 底本与来源见各篇末尾「来源」与征引文献台账 |
-| 配图：原图与派生 WebP | 逐张标注，公有领域 / CC0 / CC BY-SA 4.0 混有 | 见下文「配图」 |
+| 内容                                                               | 许可                                         | 全文                                                 |
+| ------------------------------------------------------------------ | -------------------------------------------- | ---------------------------------------------------- |
+| 代码：`cli/` `server/` `web/` `tools/` `scripts/` `.github/`       | MIT                                          | [LICENSE](LICENSE)                                   |
+| 项目自撰文本：历史小传、注疏白话、字词辨析、本文档与设计文档       | CC BY-SA 4.0                                 | [LICENSE-CC-BY-SA-4.0.txt](LICENSE-CC-BY-SA-4.0.txt) |
+| 古籍原文：《周易》经传、王弼注、韩康伯注、孔颖达疏、朱熹《本义》等 | 公有领域                                     | 底本与来源见各篇末尾「来源」与征引文献台账           |
+| 配图：原图与派生 WebP                                              | 逐张标注，公有领域 / CC0 / CC BY-SA 4.0 混有 | 见下文「配图」                                       |
 
 Copyright (c) 2026 SidneyZhang。
 
@@ -151,7 +151,6 @@ Copyright (c) 2026 SidneyZhang。
 
 《中国占卜历史小传》、注疏表里的白话翻译、易读错字表里的辨析与说明、README 与 `doc/` 下的设计与决策文档。
 
-- **为什么取这一条**：正文大量整合了来自中文维基文库的经传与传文转录（其许可即为 CC BY-SA 4.0）。自撰部分与之同向，可以在同一份文件内避免许可冲突。
 - **转载要求**：署名（SidneyZhang）、注明是否经过修改、以相同许可发布；引用第三方内容的段落仍以原页面所示许可为准，转载时请回原页核对。
 
 ### 古籍原文：公有领域
@@ -160,22 +159,22 @@ Copyright (c) 2026 SidneyZhang。
 
 ### 引用他人内容
 
-| 来源 | 许可与边界 |
-| --- | --- |
-| 中文维基文库 | 经传与传文转录依 CC BY-SA 4.0，原页链接保留在各篇末尾的「来源」行 |
-| 汉典 | 《说文》《康熙》等字典释义属公有领域文本；汉典站的页面排版与数据整理有其自身权利，本项目只作节引并标注来源 |
-| Wikimedia Commons | 配图来源，许可逐张标注，见下 |
+| 来源              | 许可与边界                                                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| 中文维基文库      | 经传与传文转录依 CC BY-SA 4.0，原页链接保留在各篇末尾的「来源」行                                          |
+| 汉典              | 《说文》《康熙》等字典释义属公有领域文本；汉典站的页面排版与数据整理有其自身权利，本项目只作节引并标注来源 |
+| Wikimedia Commons | 配图来源，许可逐张标注，见下                                                                               |
 
 ### 配图
 
 图片不适用上面两条许可，各依原图自身的许可。对外发布 41 张，全部来自 Wikimedia Commons，其中 1 张为本项目自绘：
 
-| 许可 | 张数 | 义务 |
-| --- | --- | --- |
-| 本项目自绘（卦象结构示意） | 1 | CC BY-SA 4.0 |
-| 公有领域 | 28 | 无强制署名义务，仍保留来源 |
-| CC0 1.0 | 8 | 无强制署名义务，仍保留来源 |
-| **CC BY-SA 4.0** | **4** | **署名、注明变更、以相同方式共享** |
+| 许可                       | 张数  | 义务                               |
+| -------------------------- | ----- | ---------------------------------- |
+| 本项目自绘（卦象结构示意） | 1     | CC BY-SA 4.0                       |
+| 公有领域                   | 28    | 无强制署名义务，仍保留来源         |
+| CC0 1.0                    | 8     | 无强制署名义务，仍保留来源         |
+| **CC BY-SA 4.0**           | **4** | **署名、注明变更、以相同方式共享** |
 
 逐张的 Commons 原题与许可见 [`assets/pics/README.md`](assets/pics/README.md)（人工台账，是唯一人工来源）。派生的署名数据由 [`tools/build_images.py`](tools/build_images.py) 从台账生成到 `web/src/lib/images.gen.ts`，网页的图注与「关于 → 图像来源」据此自动渲染。
 
@@ -183,11 +182,9 @@ Copyright (c) 2026 SidneyZhang。
 
 需要署名的四张：
 
-| 文件 | Commons 原题 | 作者 |
-| --- | --- | --- |
-| `01_蓍草五十根` | [File:Yarrow stalks for I Ching.JPG](https://commons.wikimedia.org/wiki/File:Yarrow_stalks_for_I_Ching.JPG) | 待补 |
-| `01_蓍草植株` | [File:Yarrow (Achillea millefolium).jpg](https://commons.wikimedia.org/wiki/File:Yarrow_(Achillea_millefolium).jpg) | 待补 |
-| `03_前汉书_宋刻本` | [File:前漢書宋福唐郡庠刻宋元遞修本.jpg](https://commons.wikimedia.org/wiki/File:前漢書宋福唐郡庠刻宋元遞修本.jpg) | 待补 |
-| `06_朱熹_石刻自画像拓本` | [File:Zhu Xi (stone rubbing, Fujian Museum).jpg](https://commons.wikimedia.org/wiki/File:Zhu_Xi_(stone_rubbing,_Fujian_Museum).jpg) | 待补 |
-
-**已知缺口**：这四张的作者名尚未记录，建立台账时只记了原题与许可，而当前构建环境访问不到 Wikimedia 各域。补全办法：在 `assets/pics/README.md` 的「来源与许可」表里给这四行各补第 4 个单元格写作者名，重跑 `python tools/build_images.py`，图注与关于页会自动带出作者。补全之前，图注只显示原题，关于页标「作者待补」。
+| 文件                     | Commons 原题                                                                                                                        | 作者                                                                                                |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `01_蓍草五十根`          | [File:Yarrow stalks for I Ching.JPG](https://commons.wikimedia.org/wiki/File:Yarrow_stalks_for_I_Ching.JPG)                         | [CharlieHuang](https://commons.wikimedia.org/wiki/User:CharlieHuang)                                |
+| `01_蓍草植株`            | [File:Yarrow (Achillea millefolium).jpg](https://commons.wikimedia.org/wiki/File:Yarrow_(Achillea_millefolium).jpg)                 | [Petar Milošević](https://commons.wikimedia.org/wiki/User:PetarM)                                   |
+| `03_前汉书_宋刻本`       | [File:前漢書宋福唐郡庠刻宋元遞修本.jpg](https://commons.wikimedia.org/wiki/File:前漢書宋福唐郡庠刻宋元遞修本.jpg)                   | [松照庵](https://commons.wikimedia.org/wiki/User:%E6%9D%BE%E7%85%A7%E5%BA%B5)                       |
+| `06_朱熹_石刻自画像拓本` | [File:Zhu Xi (stone rubbing, Fujian Museum).jpg](https://commons.wikimedia.org/wiki/File:Zhu_Xi_(stone_rubbing,_Fujian_Museum).jpg) | [向史公哲曰](https://commons.wikimedia.org/wiki/User:%E5%90%91%E5%8F%B2%E5%85%AC%E5%93%B2%E6%9B%B0) |
