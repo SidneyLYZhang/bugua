@@ -25,3 +25,95 @@
 下面的内容，很多都会是AI撰写的了。请挑选自己需要的内容，浏览吧。
 
 - [中国占卜历史小传](doc/History/中国占卜历史小传.md)——以原始文献为依据，梳理卜筮源流的历史小传；与上文「言绪」的口语讨论分开，只述古人如何记载、实践与理解占卜。配套文件：[征引文献台账](doc/History/征引文献台账.md)、[年表与术语对照](doc/History/年表与术语对照.md)。
+
+## 三种用法
+
+三者**互不依赖**，可各自独立使用：不装 CLI 也能用网页，不上网也能用技能。
+
+### 一、CLI：一个文件，装了就查
+
+```bash
+./bugua gua 乾                     # 看一卦：卦象、卦辞、彖传、象传、六爻
+./bugua read 789786                # 解卦：本卦丰 → 变卦噬嗑，主读上六
+./bugua cast --coin                # 掷六次铜钱起卦（程序随机，含时刻熵）
+./bugua cast --yarrow              # 揲蓍法 18 变，逐变校验
+./bugua interpret 789786 --question "该不该换工作"   # 需配置模型接口
+./bugua list                       # 六十四卦一览
+```
+
+- 单个可执行文件，**零运行时依赖**，数据全部内嵌，可离线使用。
+- 跨平台：Linux / macOS / Windows，见 [Releases](../../releases)。
+- 解卦取爻依朱熹《易学启蒙》七条；`--json` 供脚本消费。
+- LLM 解读走系统 `curl` 子进程（因为不引入任何第三方 crate），密钥不入日志、支持 `--print-request` 与 `--key-stdin`。
+
+### 二、Web：一条命令起站
+
+```bash
+cp .env.example .env       # 可选：填 BUGUA_API_KEY 与 BUGUA_MODEL
+docker compose up -d
+# 打开 http://localhost:8080
+```
+
+包含《周易》经传全文、216 条注疏、281 条字音释义、41 张带署名的配图、两种筮法的逐步教学与**用户逐次确认**的起卦流程、以及 BYOK 的 AI 解读。
+
+两种部署形态，差别只在 API Key 走哪条通路，且这个差别会显示在界面上：
+
+| 形态 | 密钥位置 | 代价 |
+|---|---|---|
+| Docker（同源代理） | 服务端进程内存，不落盘、不入日志 | 需要跑一个容器 |
+| 纯静态托管 | 浏览器内存 | 服务商不允许 CORS 时直连会失败 |
+
+详见 [server/README.md](server/README.md)。
+
+### 三、Skills：给你的 Agent 装一套
+
+```bash
+git clone https://github.com/SidneyLYZhang/bugua.git
+cp -r bugua/skills/bugua-* ~/.claude/skills/     # 目录按你的客户端而定
+```
+
+三个技能，各自自带数据、可离线、不依赖本仓库的 CLI：
+
+| 技能 | 做什么 |
+|---|---|
+| `bugua-divination` | 带你**亲手**走完揲蓍法（18 变）或铜钱法（6 掷），逐变校验数字 |
+| `bugua-reading` | 由六位爻值（6/7/8/9）推本卦与变卦，按七条取主读文本并出研读式解读 |
+| `bugua-yijing-study` | 带读经文：学习路径、字音训诂、术语体系、常见误解 |
+
+详见 [skills/README.md](skills/README.md)。
+
+## 数据从哪来
+
+一条生成管道，三种交付物共用（见 [ADR 0003](doc/adr/0003-single-generated-dataset.md)）：
+
+```
+assets/The_Classic_of_Changes/*.md   68 篇经传
+assets/注释/注疏表.jsonl              216 条注疏
+assets/注释/易读错字表.json           281 条字词
+        │
+        ├─ tools/build_dataset.py   → data/*.json          规范数据集（入库，标注 generated）
+        ├─ tools/build_cli_data.py  → cli/data/*.txt       CLI 嵌入的紧凑格式
+        ├─ tools/build_skills.py    → skills/*/data/*.txt  三种技能各自的数据切片
+        └─ tools/build_images.py    → web/public/img/*     三档 WebP + 带署名的清单
+```
+
+四个脚本都有 `--check` 或 `--verify-*` 门禁，CI 会断言「重新生成后与提交内容无差异」，防止手改生成物。
+
+## 设计与决策
+
+- [CONTEXT.md](CONTEXT.md)：术语表（本卦/变卦、动爻、爻值、主读文本…），一切文案以此为准。
+- [doc/design/site-ia.md](doc/design/site-ia.md)：站点信息架构（21 条路由、四条用户旅程、体积与性能验收线）。
+- [doc/adr/](doc/adr/)：八份架构决策记录，含密钥威胁模型、零依赖 CLI、Web 双模式、GitHub Actions 发布。
+
+## 立场
+
+传统占筮没有可靠的科学预测效力。本项目只做三件事：**把文本整理好、把方法复原对、把出处标清楚**。它不作事件预测，不判断灵验，也不承诺准确率；医疗、法律、投资与涉及他人隐私的问题一律不答。
+
+详见 [ADR 0007](doc/adr/0007-non-superstition-output-contract.md)。
+
+## 许可
+
+- 代码：MIT
+- 项目自撰文本（历史小传、注疏白话、字词辨析）：CC0
+- 古籍原文：公有领域（底本见各处来源链接）
+- 配图：逐张标注来源与许可，其中 4 张 CC BY-SA 4.0 须署名并以相同方式共享，见网页「关于 → 图像来源」

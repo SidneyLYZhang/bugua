@@ -1,0 +1,26 @@
+# 一条命令起站：docker compose up -d
+#
+# 密钥放在同目录的 .env 里（不要提交），或直接写 environment 下。
+#   BUGUA_API_KEY=sk-...
+#   BUGUA_MODEL=gpt-4o-mini
+#   BUGUA_ENDPOINT=https://api.openai.com/v1
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bugua-web:latest
+    container_name: bugua-web
+    ports:
+      - "8080:8080"
+    environment:
+      BUGUA_API_KEY: ${BUGUA_API_KEY:-}
+      BUGUA_MODEL: ${BUGUA_MODEL:-}
+      BUGUA_ENDPOINT: ${BUGUA_ENDPOINT:-https://api.openai.com/v1}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

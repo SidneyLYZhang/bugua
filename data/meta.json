@@ -1,0 +1,35 @@
+{
+ "datasetVersion": "1.0.0",
+ "generator": "tools/build_dataset.py",
+ "generatedFrom": {
+  "hexagramSources": 68,
+  "notesSource": "注疏表.jsonl",
+  "wordsSource": "易读错字表.json"
+ },
+ "counts": {
+  "hexagrams": 64,
+  "yao": 386,
+  "treatises": 4,
+  "notes": 216,
+  "words": 281,
+  "hexagramsWithExtraYao": 2
+ },
+ "files": {
+  "hexagrams.json": {
+   "sha256": "24ff5aaa87fa778075f2614815ad958fb34e39c11c1a02943260814d45bc44f9",
+   "bytes": 182244
+  },
+  "treatises.json": {
+   "sha256": "85933c784ec69d0a2597d7b4f2245b3267a1c3a9b1e3b3686f35cfbb4e0465fa",
+   "bytes": 79366
+  },
+  "notes.json": {
+   "sha256": "50b2262e6cc80d8b8ecd9c3679589e3b7eed75df5671dae4f8dd1a5996f4b3c0",
+   "bytes": 338339
+  },
+  "words.json": {
+   "sha256": "884c3d4ddbbbbc11c11f547ba95b5a41c98267383721e2cbf77110ef3b17f9eb",
+   "bytes": 432882
+  }
+ }
+}

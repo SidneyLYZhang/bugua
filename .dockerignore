@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+**/dist
+cli/target
+.workbuddy
+assets/pics
+doc
+skills
+tools
+*.log

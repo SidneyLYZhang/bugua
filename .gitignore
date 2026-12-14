@@ -1,2 +1,20 @@
 .workbuddy/
 agent/
+
+# 构建产物
+node_modules/
+dist/
+target/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+*.log
+
+# 本地配置与密钥，绝不入库
+.env
+.env.local
+
+# 配图原图（26.9 MB）不入库：派生的 WebP 已入库，署名台账也入库。
+# 需要重跑 tools/build_images.py 时，用 scripts/_fetch_pics.py 按台账重新取回原图。
+assets/pics/*
+!assets/pics/README.md

@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dataset:
+    name: 数据管道可重建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 从源重新生成数据集
+        run: |
+          python tools/build_dataset.py
+          python tools/build_cli_data.py
+          python tools/build_skills.py --check
+      - name: 断言产物与提交内容一致（防手改生成物）
+        run: |
+          git add -N data cli/data skills
+          if ! git diff --exit-code -- data cli/data; then
+            echo "::error::生成物与源不一致，请本地重跑 tools/build_dataset.py 与 tools/build_cli_data.py 后提交"
+            exit 1
+          fi
+
+  cli:
+    name: CLI 测试（${{ matrix.os }}）
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 单元与端到端测试
+        working-directory: cli
+        run: cargo test --locked
+      - name: 断言解卦结果稳定（跨平台一致性）
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd cli
+          cargo build --release --locked
+          BIN=target/release/bugua
+          if [ "$RUNNER_OS" = "Windows" ]; then BIN="$BIN.exe"; fi
+          OUT=$("$BIN" read 789786 --json)
+          echo "$OUT" | head -c 400
+          # 789786 = 雷火丰 → 火雷噬嗑，两个动爻（九三、上六），以上六为主读
+          echo "$OUT" | grep -q '"index": 55'   || { echo "::error::本卦应为第 55 卦丰"; exit 1; }
+          echo "$OUT" | grep -q '"index": 21'   || { echo "::error::变卦应为第 21 卦噬嗑"; exit 1; }
+          echo "$OUT" | grep -q '"上六"'        || { echo "::error::主读应为上六"; exit 1; }
+          echo "$OUT" | grep -q '"moving_count": 2' || { echo "::error::动爻数应为 2"; exit 1; }
+
+  cli-crossverify:
+    name: CLI 与独立实现交叉验证
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 构建并穷举 4096 组
+        run: |
+          cd cli && cargo build --release --locked && cd ..
+          python tools/verify_cli.py --bin cli/target/release/bugua --full
+
+  web:
+    name: Web 类型检查与构建
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: 安装依赖
+        working-directory: web
+        run: npm ci
+      - name: 类型检查
+        working-directory: web
+        run: npx tsc -b
+      - name: 生产构建
+        working-directory: web
+        run: npm run build
+      - name: 断言关键产物存在
+        working-directory: web
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          test -f dist/sw.js
+          test -d dist/img/content
+          # 数据 chunk 不得进入预缓存
+          if grep -q 'data-words' dist/sw.js; then
+            echo "::error::数据 chunk 不应被 precache（会拖垮首屏）"
+            exit 1
+          fi
+
+  server:
+    name: 服务端语法与接口冒烟
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 语法检查
+        run: node --check server/server.mjs
+      - name: 健康检查与 413 冒烟
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fakestatic
+          echo '<!doctype html><title>ok</title>' > /tmp/fakestatic/index.html
+          STATIC_DIR=/tmp/fakestatic PORT=8099 BUGUA_MAX_BODY=4096 node server/server.mjs &
+          sleep 1
+          curl -fsS http://127.0.0.1:8099/api/health | tee /dev/stderr | grep -q '"proxy":true'
+          code=$(head -c 8000 /dev/zero | tr '\0' 'x' | curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8099/api/llm -H 'content-type: application/json' --data-binary @-)
+          test "$code" = "413" || { echo "::error::超限请求应为 413，实得 $code"; exit 1; }

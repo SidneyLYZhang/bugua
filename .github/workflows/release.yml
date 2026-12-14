@@ -1,0 +1,201 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 版本号（不带 v，如 1.0.0）
+        required: true
+
+permissions:
+  contents: write
+  packages: write
+  pages: write
+  id-token: write
+
+jobs:
+  # ---------------------------------------------------------------- CLI 二进制
+  cli:
+    name: CLI ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            asset: bugua-linux-x86_64
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: bugua-macos-arm64
+          - os: macos-13
+            target: x86_64-apple-darwin
+            asset: bugua-macos-x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: bugua-windows-x86_64.exe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: 安装 musl 工具链
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - name: 测试
+        working-directory: cli
+        run: cargo test --locked
+      - name: 构建
+        working-directory: cli
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: 打包
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="cli/target/${{ matrix.target }}/release/bugua"
+          if [ "${{ runner.os }}" = "Windows" ]; then SRC="$SRC.exe"; fi
+          mkdir -p out
+          cp "$SRC" "out/${{ matrix.asset }}"
+          ls -l out/
+      - name: 冒烟测试（原生平台）
+        if: matrix.target != 'x86_64-unknown-linux-musl' || runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="out/${{ matrix.asset }}"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            OUT=$("$BIN" read 789786 --json)
+          elif [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.target }}" = "x86_64-unknown-linux-musl" ]; then
+            OUT=$("$BIN" read 789786 --json)
+          else
+            # 交叉产物不在本机同架构时跳过执行验证，交由 CI 的 cli 作业覆盖
+            echo "跳过跨架构执行：${{ matrix.target }}"
+            exit 0
+          fi
+          echo "$OUT" | grep -q '"index": 55'
+          echo "$OUT" | grep -q '"上六"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: out/${{ matrix.asset }}
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------- Docker 镜像
+  docker:
+    name: Docker 镜像 → GHCR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: 生成镜像标签
+        id: meta
+        run: |
+          set -euo pipefail
+          REF="${{ github.ref_name }}"
+          VERSION="${REF#v}"
+          [ -z "$VERSION" ] && VERSION="0.0.0"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ steps.meta.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------- GitHub Pages
+  pages:
+    name: 静态站 → GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: 构建纯静态版（浏览器直连模式）
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  # ---------------------------------------------------------------- GitHub Release
+  release:
+    name: 发布 GitHub Release
+    needs: [cli, docker]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: 生成校验和
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: 收集 Skills 与部署文件
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/skills
+          cp -r skills/bugua-* artifacts/skills/
+          cp skills/README.md artifacts/skills/README.md
+          cp server/README.md artifacts/DEPLOY.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: false
+          generate_release_notes: true
+          body: |
+            ## 三种交付物
+
+            | 产物 | 获取方式 |
+            |---|---|
+            | CLI | 下方 `bugua-*` 单个可执行文件，解压即用，无需安装运行时 |
+            | Web | `docker run -p 8080:8080 -e BUGUA_API_KEY=… ghcr.io/${{ github.repository }}:latest` |
+            | Skills | 下方 `skills/` 目录，整体复制到客户端技能目录即可 |
+
+            ### CLI 快速验证
+
+            ```bash
+            ./bugua read 789786      # 应得：本卦丰（雷火丰）→ 变卦噬嗑，主读上六
+            ./bugua gua 乾
+            ./bugua cast --coin
+            ```
+
+            校验文件完整性：`sha256sum -c SHA256SUMS.txt`
+
+            ### Skills 安装
+
+            见 `skills/README.md`。三个技能互不依赖、可离线、不绑定本仓库。
+
+            ### 声明
+
+            传统占筮没有可靠的科学预测效力。本项目只做文本研读与方法复原，不作事件预测，不判断灵验。
+          files: |
+            artifacts/*
+            artifacts/SHA256SUMS.txt

@@ -1,0 +1,24 @@
+[package]
+name = "bugua"
+version = "0.1.0"
+edition = "2021"
+description = "零第三方依赖的《周易》六十四卦命令行工具"
+license = "MIT"
+
+[lib]
+name = "bugua"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bugua"
+path = "src/main.rs"
+
+# 硬约束：不引入任何第三方 crate，故本段保持为空。
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
