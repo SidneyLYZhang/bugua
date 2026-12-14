@@ -11,13 +11,16 @@ on:
 
 env:
   # GHCR 要求仓库名全小写，而 GitHub 的表达式没有转小写函数，故在此显式写一次。
-  # 登录名也必须用同一份小写：登录用户与命名空间不一致时会报
-  # "denied: not_found: owner not found"（实测）。
-  OWNER: sidneylzhang
-  IMAGE: ghcr.io/sidneylzhang/bugua
+  # 用户名是 SidneyLYZhang，小写后是 sidneylyzhang（两个 y）——曾误写成
+  # sidneylzhang，registry 报 "denied: not_found: owner not found"。
+  OWNER: sidneylyzhang
+  IMAGE: ghcr.io/sidneylyzhang/bugua
 
 permissions:
   contents: write
+  # deploy-pages 要列出本次运行的 artifact；显式 permissions 会覆盖默认值，
+  # 缺 actions: read 时会查到 0 个 artifact。
+  actions: read
   packages: write
   pages: write
   id-token: write
