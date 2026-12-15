@@ -18,6 +18,12 @@ services:
       BUGUA_API_KEY: ${BUGUA_API_KEY:-}
       BUGUA_MODEL: ${BUGUA_MODEL:-}
       BUGUA_ENDPOINT: ${BUGUA_ENDPOINT:-https://api.openai.com/v1}
+      BUGUA_TEMPERATURE: ${BUGUA_TEMPERATURE:-}
+      BUGUA_TOP_P: ${BUGUA_TOP_P:-}
+      BUGUA_MAX_TOKENS: ${BUGUA_MAX_TOKENS:-}
+      BUGUA_THINKING: ${BUGUA_THINKING:-auto}
+      BUGUA_REASONING_EFFORT: ${BUGUA_REASONING_EFFORT:-auto}
+      BUGUA_THINKING_WIRE: ${BUGUA_THINKING_WIRE:-auto}
     restart: unless-stopped
     read_only: true
     tmpfs:

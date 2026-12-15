@@ -25,6 +25,72 @@ const DEFAULT_MODEL = (process.env.BUGUA_MODEL || '').trim()
 const MAX_BODY = Number(process.env.BUGUA_MAX_BODY || 256 * 1024)
 const UPSTREAM_TIMEOUT = Number(process.env.BUGUA_UPSTREAM_TIMEOUT || 120000)
 const SESSION_TTL = 2 * 60 * 60 * 1000
+// 生成/思考参数的默认值。浏览器未保存过配置时直接沿用，避免每个用户重复填写。
+const DEFAULT_TEMPERATURE = numberEnv('BUGUA_TEMPERATURE', 0, 2, false)
+const DEFAULT_TOP_P = numberEnv('BUGUA_TOP_P', 0, 1, false)
+const DEFAULT_MAX_TOKENS = numberEnv('BUGUA_MAX_TOKENS', 1, Infinity, true)
+const DEFAULT_THINKING = enumEnv('BUGUA_THINKING', ['auto', 'enabled', 'disabled'], 'auto')
+const DEFAULT_REASONING_EFFORT = enumEnv('BUGUA_REASONING_EFFORT', ['auto', 'low', 'medium', 'high', 'max'], 'auto')
+const DEFAULT_THINKING_WIRE = enumEnv(
+  'BUGUA_THINKING_WIRE',
+  ['auto', 'thinking', 'reasoning_effort', 'reasoning', 'enable_thinking', 'none'],
+  'auto',
+)
+const DEFAULT_OPTIONS = {
+  temperature: DEFAULT_TEMPERATURE,
+  topP: DEFAULT_TOP_P,
+  maxTokens: DEFAULT_MAX_TOKENS,
+  thinking: DEFAULT_THINKING,
+  reasoningEffort: DEFAULT_REASONING_EFFORT,
+  thinkingWire: DEFAULT_THINKING_WIRE,
+}
+
+function numberEnv(name, min, max, integer) {
+  const raw = (process.env[name] || '').trim()
+  if (!raw) return ''
+  const value = Number(raw)
+  const valid = Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isInteger(value))
+  if (!valid) {
+    console.warn(`[config] 忽略不合法的 ${name}=${raw}`)
+    return ''
+  }
+  return raw
+}
+
+function enumEnv(name, allowed, fallback) {
+  const raw = (process.env[name] || '').trim()
+  if (!raw) return fallback
+  if (!allowed.includes(raw)) {
+    console.warn(`[config] 忽略不合法的 ${name}=${raw}（可选：${allowed.join(' / ')}）`)
+    return fallback
+  }
+  return raw
+}
+
+// 这些字段由服务端统一控制，不允许客户端通过 options 覆盖。
+const PROTECTED_OPTION_KEYS = new Set(['model', 'messages', 'stream', 'stream_options'])
+const UNSAFE_OPTION_KEYS = new Set(['__proto__', 'constructor', 'prototype', 'api_key', 'authorization'])
+
+function normalizeOptions(raw) {
+  if (raw === undefined || raw === null) return {}
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    throw Object.assign(new Error('options 须为 JSON 对象'), { status: 400 })
+  }
+  const entries = Object.entries(raw)
+  if (entries.length > 64) throw Object.assign(new Error('options 字段过多'), { status: 400 })
+  const out = {}
+  for (const [key, value] of entries) {
+    if (PROTECTED_OPTION_KEYS.has(key)) {
+      throw Object.assign(new Error(`options 不能包含 ${key}（该字段由服务端控制）`), { status: 400 })
+    }
+    if (UNSAFE_OPTION_KEYS.has(key) || typeof key !== 'string' || !key || key.length > 100) {
+      throw Object.assign(new Error('options 含不合法字段名'), { status: 400 })
+    }
+    if (value === undefined) continue
+    out[key] = value
+  }
+  return out
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -157,7 +223,7 @@ function securityHeaders() {
 
 // ------------------------------------------------------------------ 上游代理
 
-function callUpstream({ endpoint, model, apiKey, messages }) {
+function callUpstream({ endpoint, model, apiKey, messages, options = {} }) {
   return new Promise((resolvePromise, reject) => {
     let url
     try {
@@ -170,7 +236,8 @@ function callUpstream({ endpoint, model, apiKey, messages }) {
       reject(Object.assign(new Error('接口地址协议不支持'), { status: 400 }))
       return
     }
-    const payload = Buffer.from(JSON.stringify({ model, messages, stream: false }), 'utf8')
+    // options 已经过 normalizeOptions：不含 model/messages/stream 等受保护字段。
+    const payload = Buffer.from(JSON.stringify({ model, messages, stream: false, ...options }), 'utf8')
     const mod = url.protocol === 'https:' ? httpsRequest : httpRequest
     const req = mod(
       url,
@@ -267,6 +334,7 @@ const server = createServer(async (req, res) => {
         sessionKey: Boolean(getSession(req)),
         defaultEndpoint: DEFAULT_ENDPOINT,
         defaultModel: DEFAULT_MODEL,
+        defaults: DEFAULT_OPTIONS,
       }, securityHeaders())
       return
     }
@@ -353,8 +421,9 @@ const server = createServer(async (req, res) => {
           return
         }
       }
-      console.log(`[llm] ${req.method} model=${model} key=${redact(key)} msgs=${messages.length}`)
-      const up = await callUpstream({ endpoint, model, apiKey: key, messages })
+      const options = normalizeOptions(body.options)
+      console.log(`[llm] ${req.method} model=${model} key=${redact(key)} msgs=${messages.length} options=${Object.keys(options).join(',') || '-'}`)
+      const up = await callUpstream({ endpoint, model, apiKey: key, messages, options })
       res.writeHead(up.status === 200 ? 200 : up.status, {
         'content-type': up.contentType,
         'content-length': up.body.length,

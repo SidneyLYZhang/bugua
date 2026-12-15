@@ -90,6 +90,9 @@ jobs:
       - name: 类型检查
         working-directory: web
         run: npx tsc -b
+      - name: LLM 请求适配测试（模拟上游）
+        working-directory: web
+        run: npm test
       - name: 生产构建
         working-directory: web
         run: npm run build
@@ -116,6 +119,8 @@ jobs:
           node-version: 22
       - name: 语法检查
         run: node --check server/server.mjs
+      - name: 代理接口测试
+        run: node --test server/server.test.mjs
       - name: 健康检查与 413 冒烟
         run: |
           set -euo pipefail
